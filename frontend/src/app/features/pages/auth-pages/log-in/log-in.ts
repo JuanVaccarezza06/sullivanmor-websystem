@@ -1,48 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import {
-  AbstractControl,
-  FormBuilder,
-  FormGroup,
-  ReactiveFormsModule,
-  ValidationErrors,
-  Validators,
-} from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import CredentialLogIn from '../../../../core/models/auth/CredentialLogIn';
 import { StatusCard } from '../../../../shared/components/ui/status-card/status-card';
 import { AuthService } from '../../../../core/services/auth-service/auth-service';
 import { environment } from '../../../../../environments/environment';
-
-// ── Validadores personalizados ────────────────────────────────────────────────
-
-/** Bloquea patrones clásicos de inyección SQL / NoSQL */
-function noSQLInjection(control: AbstractControl): ValidationErrors | null {
-  const value: string = control.value ?? '';
-  if (!value) return null;
-
-  const SQL_PATTERN =
-    /(['";`]|--|\bSELECT\b|\bINSERT\b|\bUPDATE\b|\bDELETE\b|\bDROP\b|\bUNION\b|\bOR\b\s+\d|\bAND\b\s+\d|\/\*|\*\/|xp_)/i;
-
-  return SQL_PATTERN.test(value) ? { sqlInjection: true } : null;
-}
-
-/** Solo letras, números y los símbolos habituales de un email/usuario */
-function safeUsername(control: AbstractControl): ValidationErrors | null {
-  const value: string = control.value ?? '';
-  if (!value) return null;
-  // Permite: a-z A-Z 0-9 @ . _ -
-  return /^[a-zA-Z0-9@._\-]+$/.test(value) ? null : { unsafeChars: true };
-}
-
-/** Contraseña: solo permite especiales del set seguro (excluye ' " ; ` -- ) */
-function safePassword(control: AbstractControl): ValidationErrors | null {
-  const value: string = control.value ?? '';
-  if (!value) return null;
-  // Caracteres permitidos: letras, dígitos y !@#$%^&*()_\-+=<>?{}[]~
-  return /^[a-zA-Z0-9!@#$%^&*()\-_+=<>?{}[\]~]+$/.test(value) ? null : { unsafeChars: true };
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
 
 @Component({
   selector: 'app-log-in',
@@ -69,27 +31,11 @@ export class LogIn implements OnInit {
 
   ngOnInit(): void {
     this.formulario = this.fb.group({
-      username: [
-        '',
-        [
-          Validators.required,
-          Validators.minLength(6),
-          Validators.maxLength(30),
-          safeUsername,
-          noSQLInjection,
-        ],
-      ],
-      password: [
-        '',
-        [
-          Validators.required,
-          Validators.minLength(8),
-          Validators.maxLength(64),
-          Validators.pattern(/^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()\-_+=<>?{}[\]~]).+$/),
-          safePassword,
-          noSQLInjection,
-        ],
-      ],
+      // El login solo exige que haya algo escrito (igual que el backend).
+      // Las reglas de formato son del registro: aplicarlas aca bloquea cuentas
+      // validas y le cuenta la politica de contrasenas a quien prueba.
+      username: ['', [Validators.required, Validators.maxLength(100)]],
+      password: ['', [Validators.required, Validators.maxLength(100)]],
       rememberMe: [false], // 👈 agrega el control al grupo
     });
 

@@ -1,0 +1,83 @@
+services:
+  # ---------------------------------------------------------------------------
+  # La base de datos corre en Docker, con su propio volumen.
+  #
+  # No comparte archivos con el MySQL de Windows: es un servidor independiente
+  # que arranca ya cargado con los datos reales, desde el dump que está en
+  # docker/mysql-init/. Todo lo que hay ahí adentro se ejecuta una sola vez,
+  # cuando el volumen está vacío.
+  #
+  # Para regenerar la base desde el dump: docker compose down -v && docker compose up
+  # (ojo: eso borra lo que hayas cargado por el frontend desde entonces).
+  # ---------------------------------------------------------------------------
+  mysql:
+    image: mysql:8.0
+    environment:
+      # ${VAR:?mensaje} = si falta en .env, compose no arranca y muestra el
+      # mensaje. Preferible a un default silencioso para una credencial.
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:?definí DB_PASSWORD en tu .env (ver .env.example)}
+      MYSQL_DATABASE: sullivan_realty
+    ports:
+      # 3307 en el host porque el servicio MySQL de Windows ocupa el 3306.
+      # Solo afecta a como te conectas VOS desde Windows (Workbench, DBeaver:
+      # localhost:3307). El backend no usa este puerto: le habla a MySQL por la
+      # red interna de Docker, como mysql:3306.
+      # Solo en 127.0.0.1: la base no queda expuesta a la red local.
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      # Semilla inicial. Se aplica solo la primera vez, con el volumen vacío.
+      - ./docker/mysql-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # -h 127.0.0.1 fuerza TCP. Con "localhost", mysqladmin usa el socket unix,
+      # que ya responde durante la instancia temporal de inicialización: el
+      # healthcheck daba "healthy" antes de que el puerto 3306 aceptara
+      # conexiones, y el backend arrancaba contra una base todavía cerrada.
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$DB_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      # La primera vez tiene que crear la base y aplicar el dump antes de
+      # escuchar; en una maquina cargada eso llego a tardar ~4,5 minutos.
+      # Margen total: start_period + interval x retries = 5 min + 10 min.
+      retries: 120
+      start_period: 300s
+    env_file:
+      - .env
+
+  backend:
+    build: ./backend
+    environment:
+      # Nombre del servicio en la red interna de Docker, no el MySQL del host.
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_NAME: sullivan_realty
+      DB_USER: root
+      # Secretos: sin default, se leen de tu .env (ver .env.example). Si falta
+      # alguno, docker compose no arranca en vez de usar un valor ajeno.
+      DB_PASSWORD: ${DB_PASSWORD:?definí DB_PASSWORD en tu .env (ver .env.example)}
+      GOOGLE_MAPS_API_KEY: ${GOOGLE_MAPS_API_KEY:?definí GOOGLE_MAPS_API_KEY en tu .env (ver .env.example)}
+      # Admin inicial: opcional. Sin ADMIN_PASSWORD el backend no lo crea.
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+      ADMIN_PHONE: ${ADMIN_PHONE:-0000000000}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    # Sin puerto publicado: al backend solo se llega por el proxy de nginx
+    # (frontend, /api). Asi no choca con otros servicios en el 8080 del host.
+    expose:
+      - "8080"
+    # Si la base se reinicia o tarda de más, que el backend reintente en vez de
+    # quedarse caído para siempre.
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+
+volumes:
+  mysql_data:

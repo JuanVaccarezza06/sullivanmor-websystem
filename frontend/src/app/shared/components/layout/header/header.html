@@ -1,0 +1,307 @@
+<header class="sticky top-0 z-50 border-b border-emerald-100/80 bg-white/95 shadow-[0_10px_30px_rgba(15,23,42,0.06)] backdrop-blur-xl">
+  <div class="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
+    <a routerLink="/" class="flex shrink-0 items-center rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2">
+      <img
+        src="sullivan-mór-header.png"
+        alt="logo"
+        class="h-11 w-auto max-w-[10rem] object-contain sm:h-12 lg:h-14"
+      />
+    </a>
+
+    <nav class="hidden min-[900px]:flex min-[900px]:flex-1 min-[900px]:justify-center">
+      <div class="flex items-center gap-1 rounded-full border border-emerald-100 bg-emerald-50/70 p-1 shadow-sm backdrop-blur">
+        <a
+          class="rounded-full px-4 py-2 text-sm font-medium text-slate-700 transition-all duration-200 hover:bg-white hover:text-emerald-800 hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+          routerLink="/"
+        >
+          Inicio
+        </a>
+        <a
+          class="rounded-full px-4 py-2 text-sm font-medium text-slate-700 transition-all duration-200 hover:bg-white hover:text-emerald-800 hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+          routerLink="/properties"
+        >
+          Propiedades
+        </a>
+        <a
+          class="rounded-full px-4 py-2 text-sm font-medium text-slate-700 transition-all duration-200 hover:bg-white hover:text-emerald-800 hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+          routerLink="/services"
+        >
+          Servicios
+        </a>
+        <a
+          class="rounded-full px-4 py-2 text-sm font-medium text-slate-700 transition-all duration-200 hover:bg-white hover:text-emerald-800 hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+          routerLink="/about-us"
+        >
+          Nosotros
+        </a>
+        <a
+          class="rounded-full px-4 py-2 text-sm font-medium text-slate-700 transition-all duration-200 hover:bg-white hover:text-emerald-800 hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+          routerLink="/contact"
+        >
+          Contacto
+        </a>
+      </div>
+    </nav>
+
+    <div class="relative ml-auto flex items-center gap-2 sm:gap-3">
+      @if (isLogged()) {
+
+        <!-- Menu only for mobile -->
+        <details class="group relative min-[900px]:hidden">
+          <summary
+            class="list-none [&::-webkit-details-marker]:hidden inline-flex cursor-pointer items-center gap-2 rounded-full border border-emerald-100 bg-white px-4 py-2 text-sm font-semibold text-emerald-900 shadow-sm transition hover:border-emerald-200 hover:bg-emerald-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+          >
+            <i class="pi pi-bars text-sm"></i>
+            <span>Menú</span>
+          </summary>
+
+          <div
+            class="absolute right-0 mt-3 w-[min(18rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-2xl ring-1 ring-black/5"
+          >
+            <div class="border-b border-emerald-100 bg-emerald-50/70 px-4 py-3">
+              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">Navegación</p>
+            </div>
+
+            <div class="flex flex-col p-2">
+              <a
+                class="rounded-xl px-4 py-3 text-sm font-medium text-slate-700 transition-colors hover:bg-emerald-50 hover:text-emerald-800"
+                routerLink="/"
+              >
+                Inicio
+              </a>
+              <a
+                class="rounded-xl px-4 py-3 text-sm font-medium text-slate-700 transition-colors hover:bg-emerald-50 hover:text-emerald-800"
+                routerLink="/properties"
+              >
+                Propiedades
+              </a>
+              <a
+                class="rounded-xl px-4 py-3 text-sm font-medium text-slate-700 transition-colors hover:bg-emerald-50 hover:text-emerald-800"
+                routerLink="/services"
+              >
+                Servicios
+              </a>
+              <a
+                class="rounded-xl px-4 py-3 text-sm font-medium text-slate-700 transition-colors hover:bg-emerald-50 hover:text-emerald-800"
+                routerLink="/about-us"
+              >
+                Nosotros
+              </a>
+              <a
+                class="rounded-xl px-4 py-3 text-sm font-medium text-slate-700 transition-colors hover:bg-emerald-50 hover:text-emerald-800"
+                routerLink="/contact"
+              >
+                Contacto
+              </a>
+            </div>
+          </div>
+        </details>
+
+        <!-- Menu to open the user menu -->
+        <button
+          type="button"
+          (click)="toggleMenu()"
+          class="group flex items-center gap-2 rounded-full border border-transparent bg-white p-1.5 pr-3 shadow-sm transition hover:border-emerald-100 hover:bg-emerald-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+        >
+          <div class="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-700 text-sm font-bold text-white shadow-sm">
+            {{ userInitials }}
+          </div>
+
+          <div class="hidden flex-col items-start text-left sm:flex">
+            <span class="max-w-[11rem] truncate text-sm font-semibold leading-tight text-slate-800 group-hover:text-emerald-800">
+              {{ userName }}
+            </span>
+            <span class="text-xs font-medium text-slate-500">Mi cuenta</span>
+          </div>
+
+          <i class="pi pi-chevron-down mt-0.5 text-xs text-slate-400 transition-colors group-hover:text-emerald-700"></i>
+        </button>
+
+        @if (isMenuOpen) {
+          <div class="fixed inset-0 z-[9998]" (click)="closeMenu()"></div>
+
+          <div class="absolute right-0 top-full z-[9999] mt-3 w-[min(21rem,calc(100vw-1rem))] overflow-hidden rounded-3xl border border-emerald-100/90 bg-white shadow-[0_20px_45px_rgba(15,23,42,0.14)] ring-1 ring-black/5">
+            <div class="flex items-center gap-3 border-b border-emerald-100 bg-gradient-to-r from-emerald-50 to-white px-4 py-4">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-sm font-bold text-white shadow-sm">
+                {{ userInitials }}
+              </div>
+
+              <div class="flex min-w-0 flex-col">
+                <span class="truncate text-sm font-bold text-slate-900">{{ userName }}</span>
+                <span class="truncate text-xs text-slate-500">{{ userEmail }}</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1 p-2.5">
+              <!-- Show admin link only if the user has admin role -->
+              @if (isAdmin()) {
+                <a
+                  [routerLink]="['/admin/dashboard']"
+                  (click)="closeMenu()"
+                  class="mb-1 flex items-center gap-3 rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800 transition-all duration-200 hover:bg-emerald-100 hover:shadow-sm"
+                >
+                  <i class="pi pi-shield"></i>
+                  <span>Panel de Administración</span>
+                </a>
+              }
+              
+              <!-- Links for all logged-in users, only redirect to profile -->
+              <a
+                routerLink="/profile"
+                (click)="closeMenu()"
+                class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-700 transition-all duration-200 hover:bg-emerald-50 hover:text-emerald-800"
+              >
+                <i class="pi pi-user"></i>
+                <span>Mi Perfil</span>
+              </a>
+
+              <a
+                routerLink="/profile/edit"
+                (click)="closeMenu()"
+                class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-700 transition-all duration-200 hover:bg-emerald-50 hover:text-emerald-800"
+              >
+                <i class="pi pi-cog"></i>
+                <span>Editar Credenciales</span>
+              </a>
+            </div>
+
+            <div class="border-t border-emerald-100 bg-slate-50 p-2.5">
+              <a
+                (click)="logOut()"
+                class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold text-red-600 transition-all duration-200 hover:bg-red-50"
+              >
+                <i class="pi pi-sign-out"></i>
+                <span>Cerrar Sesión</span>
+              </a>
+            </div>
+          </div>
+        }
+
+        @if (hasStatusMessage()) {
+          <div class="absolute inset-0 z-[9999] flex items-center justify-center rounded-2xl bg-white/90 px-2 backdrop-blur-sm">
+            <app-status-card [message]="statusMessage()" [type]="statusType()"></app-status-card>
+          </div>
+        }
+      } @else {
+        <!-- Menu only for mobile -->
+        <details class="group relative min-[900px]:hidden">
+          <summary
+            class="list-none [&::-webkit-details-marker]:hidden inline-flex cursor-pointer items-center gap-2 rounded-full border border-emerald-100 bg-white px-4 py-2.5 text-sm font-semibold text-emerald-900 shadow-sm transition hover:border-emerald-200 hover:bg-emerald-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+          >
+            <i class="pi pi-bars text-sm"></i>
+            <span>Menú</span>
+          </summary>
+
+          <div
+            class="absolute right-0 mt-3 w-[min(18rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-2xl ring-1 ring-black/5"
+          >
+            <div class="flex flex-col p-2">
+              <a
+                class="rounded-xl px-4 py-3 text-sm font-medium text-slate-700 transition-colors hover:bg-emerald-50 hover:text-emerald-800"
+                routerLink="/"
+              >
+                Inicio
+              </a>
+              <a
+                class="rounded-xl px-4 py-3 text-sm font-medium text-slate-700 transition-colors hover:bg-emerald-50 hover:text-emerald-800"
+                routerLink="/properties"
+              >
+                Propiedades
+              </a>
+              <a
+                class="rounded-xl px-4 py-3 text-sm font-medium text-slate-700 transition-colors hover:bg-emerald-50 hover:text-emerald-800"
+                routerLink="/services"
+              >
+                Servicios
+              </a>
+              <a
+                class="rounded-xl px-4 py-3 text-sm font-medium text-slate-700 transition-colors hover:bg-emerald-50 hover:text-emerald-800"
+                routerLink="/about-us"
+              >
+                Nosotros
+              </a>
+              <a
+                class="rounded-xl px-4 py-3 text-sm font-medium text-slate-700 transition-colors hover:bg-emerald-50 hover:text-emerald-800"
+                routerLink="/contact"
+              >
+                Contacto
+              </a>
+
+              <div class="my-2 border-t border-emerald-100"></div>
+
+              <a
+                routerLink="/auth/login"
+                class="flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-medium text-emerald-800 transition-colors hover:bg-emerald-50"
+              >
+                <i class="pi pi-sign-in"></i>
+                <span>Iniciar sesión</span>
+              </a>
+
+              <a
+                routerLink="/auth/register"
+                class="mt-1 flex items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-800"
+              >
+                <i class="pi pi-user-plus"></i>
+                <span>Registro</span>
+              </a>
+            </div>
+          </div>
+        </details>
+
+        <div class="hidden items-center gap-3 min-[900px]:flex">
+          <a
+            routerLink="/auth/login"
+            class="group flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-emerald-900 transition-colors hover:bg-emerald-50 hover:text-emerald-800"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="transition-transform group-hover:translate-x-0.5"
+            >
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+              <polyline points="10 17 15 12 10 7"></polyline>
+              <line x1="15" y1="12" x2="3" y2="12"></line>
+            </svg>
+            <span>Iniciar sesión</span>
+          </a>
+
+          <a
+            routerLink="/auth/register"
+            class="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-800 hover:shadow-md"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <line x1="19" y1="8" x2="19" y2="14"></line>
+              <line x1="22" y1="11" x2="16" y2="11"></line>
+            </svg>
+            <span>Registro</span>
+          </a>
+        </div>
+
+        @if (hasStatusMessage()) {
+          <div class="absolute inset-0 z-[9999] flex items-center justify-center rounded-2xl bg-white/90 px-2 backdrop-blur-sm">
+            <app-status-card [message]="statusMessage()" [type]="statusType()"></app-status-card>
+          </div>
+        }
+      }
+    </div>
+  </div>
+</header>

@@ -1,0 +1,64 @@
+HELP.md
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### Frontend (Angular) ###
+frontend/dist/
+frontend/tmp/
+frontend/out-tsc/
+frontend/bazel-out/
+frontend/node_modules/
+frontend/npm-debug.log
+frontend/yarn-error.log
+frontend/.angular/cache/
+frontend/.sass-cache/
+frontend/connect.lock
+frontend/libpeerconnection.log
+frontend/testem.log
+frontend/typings/
+frontend/coverage/
+frontend/src/environments/environment.ts
+frontend/src/environments/environment.development.ts
+
+### Semilla de la base para Docker ###
+# Contiene hashes de contraseña y datos personales reales: no se versiona.
+# Para regenerarla desde tu MySQL de Windows:
+#   mysqldump -uroot -p"$DB_PASSWORD" --databases sullivan_realty --add-drop-database \
+#     --single-transaction > docker/mysql-init/01-sullivan-seed.sql
+docker/mysql-init/*.sql
+# Las migraciones de esquema no tienen datos: si se versionan.
+!docker/mysql-init/02-contactos-y-sesiones.sql
+
+### Secretos (JWT_SECRET, DB_PASSWORD, GOOGLE_MAPS_API_KEY) ###
+# Cada máquina tiene el suyo. La plantilla versionada es .env.example.
+.env
